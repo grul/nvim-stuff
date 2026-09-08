@@ -31,6 +31,13 @@ vim.keymap.set("n", "<leader>s", ":wa<CR>", { desc = "Save all" })
 vim.keymap.set("n", "<leader>q", ":wqa<CR>", { desc = "Save all and quit" })
 vim.keymap.set("n", "<Esc>", ":noh<CR><Esc>", { desc = "Clear search highlights" })
 vim.keymap.set("n", "<leader>bd", ":bd<CR>", { desc = "Close buffer" })
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function(args)
+        vim.keymap.set("n", "<M-G>", "<cmd>%!prettier --parser markdown --prose-wrap never<cr>",
+            { buffer = args.buf, silent = true, desc = "Unwrap markdown paragraphs" })
+    end,
+})
 
 -- Open a TODO file in the cwd (matches todo/TODO/etc. case-insensitively,
 -- any extension). Does nothing if none exists.
