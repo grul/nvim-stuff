@@ -38,6 +38,7 @@ vim.api.nvim_create_autocmd("FileType", {
             { buffer = args.buf, silent = true, desc = "Unwrap markdown paragraphs" })
     end,
 })
+vim.keymap.set('v', '<leader>ch', ":w !pandoc -f gfm -t html | wl-copy --type text/html<CR>", { silent = true })
 
 -- Open a TODO file in the cwd (matches todo/TODO/etc. case-insensitively,
 -- any extension). Does nothing if none exists.
@@ -133,7 +134,8 @@ require("lazy").setup({
                 actions = {
                     open_file = {
                         quit_on_open = true, }
-                }
+                },
+                filters = { git_ignored = false },
             })
             vim.keymap.set("n", "<leader>e", ":NvimTreeFindFileToggle<CR>")
         end,
