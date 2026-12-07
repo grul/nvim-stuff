@@ -21,6 +21,7 @@ vim.opt.colorcolumn = "120"
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.scrolloff = 20
+vim.opt.diffopt:append("context:99999")
 
 -- Keybindo
 vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<Esc>:w<CR>", { desc = "Save file" })
