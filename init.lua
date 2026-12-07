@@ -31,6 +31,8 @@ vim.keymap.set("n", "<leader>s", ":wa<CR>", { desc = "Save all" })
 vim.keymap.set("n", "<leader>q", ":wqa<CR>", { desc = "Save all and quit" })
 vim.keymap.set("n", "<Esc>", ":noh<CR><Esc>", { desc = "Clear search highlights" })
 vim.keymap.set("n", "<leader>bd", ":bd<CR>", { desc = "Close buffer" })
+vim.keymap.set("n", "<C-j>", "]c", { desc = "Next diff change" })
+vim.keymap.set("n", "<C-k>", "[c", { desc = "Previous diff change" })
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "markdown",
     callback = function(args)
