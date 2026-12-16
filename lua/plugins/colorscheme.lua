@@ -33,6 +33,13 @@ return {
         priority = 1000,
         config = function()
             -- rose-pine rose-pine-dawn rose-pine-moon (and -main but it's the same as rose-pine)
+            require("rose-pine").setup({
+                -- setting this to make git changes in the diff view to blue instead of "rose"
+                groups = {
+                    git_change = "pine",
+                    git_text = "pine",
+                },
+            })
             vim.cmd([[colorscheme rose-pine-moon]])
         end,
     },
